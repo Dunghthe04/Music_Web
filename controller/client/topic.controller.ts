@@ -1,0 +1,11 @@
+import { Request, Response } from "express";
+import Topic from "../../model/topic.model"
+
+//index
+export const index=async(req: Request, res: Response)=>{
+    const topic= await Topic.find({
+        deleted: false
+    })
+    console.log(topic);
+    res.render("client/pages/topics/index");
+}

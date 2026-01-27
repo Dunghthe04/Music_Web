@@ -1,12 +1,6 @@
 import { Request, Response, Router } from "express";
-import Topic from "../../model/topic.model"
+import * as controller from "../../controller/client/topic.controller"
 const router:Router= Router();
 
-router.get('/', async(req: Request, res: Response)=>{
-    const topic= await Topic.find({
-        deleted: false
-    })
-    console.log(topic);
-    res.render("client/pages/topics/index");
-})
+router.get('/', controller.index)
 export const topicsRoute: Router=router
