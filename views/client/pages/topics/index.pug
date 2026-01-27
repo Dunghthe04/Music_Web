@@ -5,3 +5,14 @@ block main
        .row 
           .col-12 
              +box-head(pageTitle)
+
+      
+       .row 
+            each object in dataList
+                .col-6.mb3 
+                    div(class="card")
+                    img(src=object.avatar)
+                    div(class="card-body")
+                        h5(class="card-title") #{object.title}
+                        p(class="card-text") #{object.description}
+                        a(href=`/songs/${object.slug}` class="btn btn-primary") Xem chi tiết     
