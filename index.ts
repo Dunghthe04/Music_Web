@@ -1,6 +1,7 @@
 import express,{Express,Request, Response} from "express";
 import * as database from "./config/database"
 import dotenv from "dotenv"
+import clientRoute from "./routes/client/index.route"
 const app: Express=express();
 const port: number| string=process.env.PORT||4000;
 
@@ -10,13 +11,12 @@ dotenv.config()
 //database
 database.connect();
 //Pug
-app.set("view","./view");// phan view
-app.set("view engine","bug");// cong cu engin la ug
+app.set("views","./views");// phan view
+app.set("view engine","pug");// cong cu engin la ug
 //End pug
 
-app.get("/topics",(req:Request, res: Response)=>{
-    res.send("Chu de bai hat")
-})
+//route
+clientRoute(app)
 
 app.listen(port, ()=>{
     console.log(`App listening on port ${port}`);
